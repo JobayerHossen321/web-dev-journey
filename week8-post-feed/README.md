@@ -1,16 +1,32 @@
-# React + Vite
+# Mini Post Feed (Week 8 Capstone)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite post feed application supporting creating, viewing, searching, deleting, and resetting posts with explicit `loading`, `error`, and `success` states, error recovery, and `AbortController` handling.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Developed with Node `v24.14.0` (Vite minimum `engines`: `^20.19.0 || >=22.12.0`). Knowing Vite's actual minimum matters for someone on Node 18 because an older or unsupported Node version may fail or hit runtime/tooling incompatibilities even if `npm install` appears to start.
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Available scripts from `package.json`:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm run build
+npm run lint
+npm run preview
+```
+
+## Persistence
+
+Posts are stored in `localStorage` under the `week8_post_feed_v1` key.
+
+## Week 9 Transition
+
+In Week 9, client-side/`localStorage` persistence will be replaced by an Express REST API backed by PostgreSQL.
+
+> **Simulated error note:** Because the mock fetch layer fails roughly 30% of the time, clicking **Reset Feed** (which triggers a fresh fetch) can show `"Network error: Failed to load posts from server."`—retrying/resetting is what re-runs the fetch, not a plain page reload when posts are already cached in `localStorage`. To start with a clean feed without hitting the simulated fetch, clear `week8_post_feed_v1` in browser storage (`localStorage.removeItem('week8_post_feed_v1')`) and reload.
